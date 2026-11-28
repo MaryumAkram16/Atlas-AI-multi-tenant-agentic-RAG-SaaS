@@ -1,7 +1,7 @@
 # Atlas AI: 2–3 minute demo script
 
 A shot list for a screen recording of the live site
-(https://atlas-ai-lake-sigma.vercel.app). Times are targets; the whole video
+(https://atlas-ai-saas.vercel.app). Times are targets; the whole video
 should land between 2:30 and 3:00.
 
 ## Before you record

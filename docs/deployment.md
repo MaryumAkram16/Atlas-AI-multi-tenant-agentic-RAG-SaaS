@@ -51,7 +51,7 @@ Settings → Environments → `production` → Variables:
 | `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA` | printed by `setup.sh` |
 | `SUPABASE_URL` | `https://<ref>.supabase.co` |
 | `QDRANT_URL` | `https://<cluster>.cloud.qdrant.io:6333` |
-| `CORS_ALLOWED_ORIGINS` | `https://atlas-ai-lake-sigma.vercel.app` |
+| `CORS_ALLOWED_ORIGINS` | `https://atlas-ai-saas.vercel.app,https://atlas-ai-lake-sigma.vercel.app` (comma-separated; every address the site is served from) |
 | `LLM_MODEL` (optional) | `gpt-4o-mini` |
 | `LLM_INPUT_PRICE_PER_1M`, `LLM_OUTPUT_PRICE_PER_1M` (optional) | from your provider's price list |
 | `API_MAX_INSTANCES` (optional) | `3` |

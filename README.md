@@ -18,7 +18,7 @@ Answers cite their sources, flag conflicting policy versions, and say so when
 the evidence isn't there. Each organization's data is isolated by Postgres
 row-level security, not just application code.
 
-**Live:** https://atlas-ai-lake-sigma.vercel.app (frontend on Vercel; API and
+**Live:** https://atlas-ai-saas.vercel.app (frontend on Vercel; API and
 worker on Google Cloud Run; Supabase; Qdrant Cloud; Google Gemini through its
 OpenAI-compatible API). Create an account to try it; see
 [docs/deployment.md](docs/deployment.md) for how it is deployed.
