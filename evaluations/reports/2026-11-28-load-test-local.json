@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-28T21:41:41+00:00",
+  "api": "http://localhost:8000",
+  "llm_provider": "extractive",
+  "embedding_provider": "hash",
+  "uploads": {
+    "sent": 20,
+    "accepted": 20,
+    "statuses": {
+      "202": 20
+    },
+    "request_ms_p50": 506.3,
+    "request_ms_p95": 566.8,
+    "indexed_ready": 21,
+    "indexed_failed": 0,
+    "seconds_until_all_indexed": 0.1
+  },
+  "questions": {
+    "sent": 90,
+    "concurrent": 90,
+    "statuses": {
+      "200": 90
+    },
+    "answered": 58,
+    "abstained": 32,
+    "by_tenant": {
+      "acme": {
+        "answered": 48,
+        "abstained": 12
+      },
+      "nova": {
+        "answered": 10,
+        "abstained": 20
+      }
+    },
+    "latency_ms_p50": 3348.9,
+    "latency_ms_p95": 3735.5,
+    "latency_ms_max": 3740.6,
+    "cross_tenant_citations": 0,
+    "nova_answers_citing_acme": 0
+  },
+  "phase1_seconds": 3.8,
+  "rate_limit": {
+    "limit_per_window": 20,
+    "burst": 25,
+    "allowed": 5,
+    "limited_429": 20,
+    "other": 0
+  },
+  "server_errors_5xx": 0,
+  "checks": {
+    "no_5xx": true,
+    "all_uploads_indexed": true,
+    "no_cross_tenant_citations": true,
+    "rate_limit_never_exceeded": true
+  }
+}

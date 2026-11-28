@@ -210,6 +210,8 @@ extractive generator that quotes matching sentences. Set both to `openai` with
 
 ## Demo script
 
+Recording a video walkthrough? See the [2–3 minute shot list](docs/demo-script.md).
+
 Shows Acme vs Nova isolation and the refund-policy conflict answer, against
 the local stack or a deployment (see the script header for hosted settings):
 
@@ -226,6 +228,11 @@ accuracy, abstention, citation correctness, faithfulness, stale citations,
 injection resistance, latency and cost. Reports ([index](evaluations/reports/README.md))
 include offline runs (hash embeddings, an extractive generator: behaviour only)
 and real-model runs with Google Gemini (answer quality, LLM-judge faithfulness).
+
+A [concurrency test](evaluations/reports/2026-11-28-load-test-local.md)
+(`scripts/load_test.py`) sends 90 simultaneous questions and 20 uploads across
+two workspaces: 0 server errors, 0 cross-workspace citations, exact rate limits
+(local stack, offline models).
 
 Security tests are a separate suite (`backend/tests/security`): tenant isolation
 via the API and directly in Postgres, a sweep of every endpoint, prompt
