@@ -12,7 +12,7 @@ possible, a few dollars a month otherwise.
 - **API**: Cloud Run service `atlas-api`, scale to zero, max 3 instances,
   concurrency 40, 300 s timeout (SSE answers).
 - **Worker**: Cloud Run **job** `atlas-worker` running `--drain` (process due
-  jobs, exit), started every minute by Cloud Scheduler. No always-on instance
+  jobs, exit), started by Cloud Scheduler (every 10 minutes since ADR 0015). No always-on instance
   is paid for; ingestion can wait up to about a minute. Long documents are
   bounded by a 15-minute task timeout; unfinished jobs resume via lease reclaim.
 - **Migrations**: Cloud Run job `atlas-migrate`, executed by every deploy before

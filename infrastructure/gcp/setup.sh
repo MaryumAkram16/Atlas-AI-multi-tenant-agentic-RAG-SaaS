@@ -16,6 +16,8 @@ set -euo pipefail
 REGION="${REGION:-europe-west1}"
 GITHUB_REPO="${GITHUB_REPO:-MaryumAkram16/Atlas-AI-multi-tenant-agentic-RAG-SaaS}"
 BUDGET_USD="${BUDGET_USD:-25}"
+# Every 10 minutes keeps idle runs inside the Cloud Run free tier (ADR 0015).
+WORKER_SCHEDULE="${WORKER_SCHEDULE:-*/10 * * * *}"
 : "${SUPABASE_REF:?set SUPABASE_REF (project reference, e.g. abcd1234)}"
 : "${SUPABASE_POOLER_HOST:?set SUPABASE_POOLER_HOST (Dashboard > Connect > Transaction pooler host)}"
 
@@ -115,13 +117,13 @@ for s in ATLAS_WORKER_DATABASE_URL ATLAS_MIGRATION_DATABASE_URL ATLAS_API_DB_PAS
   grant "$s" atlas-worker
 done
 
-echo "== Worker schedule (every minute; the job drains the queue and exits)"
+echo "== Worker schedule (${WORKER_SCHEDULE}; the job drains the queue and exits)"
 JOB_URI="https://run.googleapis.com/v2/projects/${PROJECT_ID}/locations/${REGION}/jobs/atlas-worker:run"
 if gcloud scheduler jobs describe atlas-worker-drain --location="$REGION" >/dev/null 2>&1; then
-  gcloud scheduler jobs update http atlas-worker-drain --location="$REGION" --schedule="* * * * *" \
+  gcloud scheduler jobs update http atlas-worker-drain --location="$REGION" --schedule="$WORKER_SCHEDULE" \
     --uri="$JOB_URI" --http-method=POST --oauth-service-account-email="$(sa atlas-scheduler)" >/dev/null
 else
-  gcloud scheduler jobs create http atlas-worker-drain --location="$REGION" --schedule="* * * * *" \
+  gcloud scheduler jobs create http atlas-worker-drain --location="$REGION" --schedule="$WORKER_SCHEDULE" \
     --uri="$JOB_URI" --http-method=POST --oauth-service-account-email="$(sa atlas-scheduler)" >/dev/null
 fi
 

@@ -120,12 +120,12 @@ jobs:
           echo "API_URL=${URL}" >> "$GITHUB_ENV"
           echo "API: ${URL}" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Deploy the ingestion worker (Cloud Run Job, run every minute by Cloud Scheduler)
+      - name: Deploy the ingestion worker (Cloud Run Job, started by Cloud Scheduler)
         run: |
           gcloud run jobs deploy atlas-worker --image "${IMAGE}" --region "${REGION}" \
             --service-account "atlas-worker@${PROJECT_ID}.iam.gserviceaccount.com" \
             --command python --args="-m,app.workers.main,--drain,--max-seconds,840" \
-            --cpu 1 --memory 2Gi --task-timeout 900 --max-retries 0 --parallelism 1 \
+            --cpu 1 --memory "${{ vars.WORKER_MEMORY || '1Gi' }}" --task-timeout 900 --max-retries 0 --parallelism 1 \
             --env-vars-file runtime-env.yaml \
             --set-secrets "WORKER_DATABASE_URL=ATLAS_WORKER_DATABASE_URL:latest,OPENAI_API_KEY=OPENAI_API_KEY:latest,QDRANT_API_KEY=QDRANT_API_KEY:latest,SUPABASE_SERVICE_ROLE_KEY=SUPABASE_SERVICE_ROLE_KEY:latest"
 
