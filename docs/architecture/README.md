@@ -16,7 +16,7 @@ flowchart LR
   end
   subgraph "Google Cloud Run"
     API[API service<br/>FastAPI + LangGraph agent]
-    WK[Worker job<br/>drains the queue every minute]
+    WK[Worker job<br/>drains the queue every 10 min]
   end
   QD[(Qdrant<br/>dense + BM25 sparse)]
   LLM[OpenAI<br/>embeddings + chat]
@@ -59,7 +59,7 @@ the version atomically. Failures retry with bounded backoff, then fail cleanly.
 |---|---|---|
 | Web app | nginx on :8080 | Vercel |
 | API | `api` service | Cloud Run service `atlas-api` |
-| Worker | `worker` (polls) | Cloud Run job `atlas-worker` (`--drain`, every minute) |
+| Worker | `worker` (polls) | Cloud Run job `atlas-worker` (`--drain`, every 10 minutes) |
 | Migrations | `migrate` (one-shot) | Cloud Run job `atlas-migrate`, run on each deploy |
 | Auth | GoTrue container | Supabase Auth |
 | Postgres | `supabase/postgres` image | Supabase (via Supavisor pooler) |

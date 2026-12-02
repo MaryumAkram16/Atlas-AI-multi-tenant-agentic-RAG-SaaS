@@ -19,3 +19,4 @@ sequentially, and add it to the index below.
 | [0012](0012-in-product-evaluations.md) | In-product evaluations | Accepted |
 | [0013](0013-answer-feedback.md) | Answer feedback | Accepted |
 | [0014](0014-public-demo-workspace.md) | Public demo workspace | Accepted |
+| [0015](0015-worker-schedule-cost.md) | Worker schedule and memory sized for the free tier | Accepted |

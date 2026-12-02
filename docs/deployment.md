@@ -55,6 +55,7 @@ Settings → Environments → `production` → Variables:
 | `LLM_MODEL` (optional) | `gpt-4o-mini` |
 | `LLM_INPUT_PRICE_PER_1M`, `LLM_OUTPUT_PRICE_PER_1M` (optional) | from your provider's price list |
 | `API_MAX_INSTANCES` (optional) | `3` |
+| `WORKER_MEMORY` (optional) | `1Gi` (raise to `2Gi` if large documents fail with out-of-memory) |
 | `OPENAI_BASE_URL`, `EMBEDDING_MODEL`, `EMBEDDING_DIMENSIONS` (optional) | another OpenAI-compatible provider; see below |
 
 **Using Google Gemini instead of OpenAI.** Gemini offers an OpenAI-compatible
